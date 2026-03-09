@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ForeclosurePro - Enterprise Marketplace</title>
+    <!-- We will use Inter font as specified -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="js/api.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/router.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/properties.js"></script>
+    <script src="js/auction.js"></script>
+    <script src="js/payment.js"></script>
+    <script src="js/notifications.js"></script>
+    <script src="js/analytics.js"></script>
+    <script src="js/admin.js"></script>
+    <!-- End Modules -->
+</head>
+
+<body class="theme-dark">
+
+    <!-- The App Container. Visibility toggles based on auth state (e.g. login screen vs app layout) -->
+    <div id="app-container" class="layout-wrapper" style="display: none;">
+
+        <!-- Sidebar Navigation -->
+        <aside id="sidebar" class="sidebar">
+            <div class="sidebar-brand">
+                <h1>ForeclosurePro</h1>
+            </div>
+
+            <!-- Navigation links will be dynamically populated based on Role -->
+            <nav id="sidebar-nav" class="sidebar-nav">
+                <!-- User Nav placeholder -->
+                <ul id="nav-user" style="display: none;">
+                    <li><a href="#dashboard" class="nav-link">Dashboard</a></li>
+                    <li><a href="#marketplace" class="nav-link">Marketplace</a></li>
+                    <li><a href="#auction-house" class="nav-link">Auction House</a></li>
+                    <li><a href="#sell-property" class="nav-link">Sell Property</a></li>
+                    <li><a href="#activity" class="nav-link">My Activity</a></li>
+                    <li><a href="#analytics" class="nav-link">Analytics</a></li>
+                </ul>
+
+                <!-- Admin Nav placeholder -->
+                <ul id="nav-admin" style="display: none;">
+                    <li class="sidebar-section-label">Management</li>
+                    <li><a href="#admin-dashboard" class="nav-link">Admin Dashboard</a></li>
+                    <li><a href="#admin-users" class="nav-link">Manage Users</a></li>
+                    <li><a href="#admin-properties" class="nav-link">Moderate Properties</a></li>
+                    <li><a href="#admin-auctions" class="nav-link">Manage Auctions</a></li>
+                    <li class="sidebar-section-label" style="margin-top:0.5rem;">User Actions</li>
+                    <li><a href="#marketplace" class="nav-link">Browse Marketplace</a></li>
+                </ul>
+            </nav>
+
+            <div class="sidebar-footer">
+                <button id="btn-logout" class="btn btn-logout">Logout</button>
+            </div>
+        </aside>
+
+        <!-- Main Content Area Wrapper -->
+        <div class="main-wrapper">
+
+            <!-- Top Bar -->
+            <header id="topbar" class="topbar">
+                <div class="topbar-left">
+                    <button id="mobile-menu-toggle" class="mobile-toggle">☰</button>
+                    <!-- Breadcrumbs or page title could go here -->
+                </div>
+
+                <div class="topbar-right">
+                    <!-- Notifications -->
+                    <div class="notifications-wrapper">
+                        <button id="btn-notifications" class="btn-icon">
+                            🔔
+                            <span id="notification-count" class="badge">0</span>
+                        </button>
+                    </div>
+
+                    <!-- User Profile Dropdown -->
+                    <div class="user-profile">
+                        <span id="topbar-admin-badge" class="admin-badge" style="display:none;">ADMIN</span>
+                        <span id="topbar-user-name">User Name</span>
+                        <div class="avatar">
+                            <img src="assets/default-avatar.png" alt="User" id="topbar-user-avatar"
+                                onerror="this.style.display='none'">
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dynamic Views Render Here -->
+            <main id="main-content" class="content-container">
+                <!-- Router injection point -->
+            </main>
+
+        </div>
+    </div>
+
+    <!-- Toast Notifications Container -->
+    <div id="toast-container"></div>
+
+    <!-- Auth Container (Visible when logged out) -->
+    <div id="auth-container" class="auth-wrapper" style="display: none;">
+        <!-- Auth views (login/register) render in main-content, but we might move them here later for layout ease -->
+    </div>
+
+    <script>
+        // Temporary logic to toggle layout vs auth view based on state
+        // This will be moved to Auth module and AppEvents later.
+        function toggleLayouts() {
+            const user = window.AppState.get('currentUser');
+            const app = document.getElementById('app-container');
+            const sidebar = document.getElementById('sidebar');
+            const topbar = document.getElementById('topbar');
+            const mainContent = document.getElementById('main-content');
+            const adminBadge = document.getElementById('topbar-admin-badge');
+
+            // If we are on login/register route, we shouldn't show the sidebar layout
+            const currentHash = window.location.hash.substring(1);
+            const isAuthRoute = currentHash === 'login' || currentHash === 'register' || currentHash === '';
+
+            app.style.display = 'flex';
+
+            if (user && !isAuthRoute) {
+                sidebar.style.display = '';
+                topbar.style.display = '';
+                mainContent.style.padding = '';
+
+                // Show role specific nav
+                if (user.role === 'Admin') {
+                    document.getElementById('nav-admin').style.display = 'block';
+                    document.getElementById('nav-user').style.display = 'none';
+                    if (adminBadge) adminBadge.style.display = 'inline-block';
+                } else {
+                    document.getElementById('nav-admin').style.display = 'none';
+                    document.getElementById('nav-user').style.display = 'block';
+                    if (adminBadge) adminBadge.style.display = 'none';
+                }
+                document.getElementById('topbar-user-name').innerText = user.name || 'User';
+            } else {
+                sidebar.style.display = 'none';
+                topbar.style.display = 'none';
+                mainContent.style.padding = '0';
+            }
+        }
+
+
+        window.AppEvents.on('routeChanged', toggleLayouts);
+
+        // Let's modify index HTML so the router target is OUTSIDE the sidebar for auth pages
+        // For V1, a simpler approach is initializing everything when DOM loads.
+        window.addEventListener('DOMContentLoaded', () => {
+            // Bind Logout
+            document.getElementById('btn-logout').addEventListener('click', () => {
+                if (window.Auth) window.Auth.logout();
+            });
+
+            window.Router.init();
+        });
+    </script>
+</body>
+
+</html>

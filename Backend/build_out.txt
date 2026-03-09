@@ -1,0 +1,17 @@
+﻿  Determining projects to restore...
+  All projects are up-to-date for restore.
+C:\Users\Shaun Roy\.gemini\antigravity\scratch\ForeclosurePro.API\Services\AuctionClosingService.cs(69,42): error CS1061: 'Property' does not contain a definition for 'BuyerId' and no accessible extension method 'BuyerId' accepting a first argument of type 'Property' could be found (are you missing a using directive or an assembly reference?) [C:\Users\Shaun Roy\.gemini\antigravity\scratch\ForeclosurePro.API\ForeclosurePro.API.csproj]
+C:\Users\Shaun Roy\.gemini\antigravity\scratch\ForeclosurePro.API\Services\AuctionClosingService.cs(70,42): error CS1061: 'Property' does not contain a definition for 'SoldPrice' and no accessible extension method 'SoldPrice' accepting a first argument of type 'Property' could be found (are you missing a using directive or an assembly reference?) [C:\Users\Shaun Roy\.gemini\antigravity\scratch\ForeclosurePro.API\ForeclosurePro.API.csproj]
+C:\Users\Shaun Roy\.gemini\antigravity\scratch\ForeclosurePro.API\Services\AuctionClosingService.cs(86,37): error CS0117: 'Payment' does not contain a definition for 'UserId' [C:\Users\Shaun Roy\.gemini\antigravity\scratch\ForeclosurePro.API\ForeclosurePro.API.csproj]
+C:\Users\Shaun Roy\.gemini\antigravity\scratch\ForeclosurePro.API\Services\AuctionClosingService.cs(89,37): error CS0117: 'Payment' does not contain a definition for 'Method' [C:\Users\Shaun Roy\.gemini\antigravity\scratch\ForeclosurePro.API\ForeclosurePro.API.csproj]
+
+Build FAILED.
+
+C:\Users\Shaun Roy\.gemini\antigravity\scratch\ForeclosurePro.API\Services\AuctionClosingService.cs(69,42): error CS1061: 'Property' does not contain a definition for 'BuyerId' and no accessible extension method 'BuyerId' accepting a first argument of type 'Property' could be found (are you missing a using directive or an assembly reference?) [C:\Users\Shaun Roy\.gemini\antigravity\scratch\ForeclosurePro.API\ForeclosurePro.API.csproj]
+C:\Users\Shaun Roy\.gemini\antigravity\scratch\ForeclosurePro.API\Services\AuctionClosingService.cs(70,42): error CS1061: 'Property' does not contain a definition for 'SoldPrice' and no accessible extension method 'SoldPrice' accepting a first argument of type 'Property' could be found (are you missing a using directive or an assembly reference?) [C:\Users\Shaun Roy\.gemini\antigravity\scratch\ForeclosurePro.API\ForeclosurePro.API.csproj]
+C:\Users\Shaun Roy\.gemini\antigravity\scratch\ForeclosurePro.API\Services\AuctionClosingService.cs(86,37): error CS0117: 'Payment' does not contain a definition for 'UserId' [C:\Users\Shaun Roy\.gemini\antigravity\scratch\ForeclosurePro.API\ForeclosurePro.API.csproj]
+C:\Users\Shaun Roy\.gemini\antigravity\scratch\ForeclosurePro.API\Services\AuctionClosingService.cs(89,37): error CS0117: 'Payment' does not contain a definition for 'Method' [C:\Users\Shaun Roy\.gemini\antigravity\scratch\ForeclosurePro.API\ForeclosurePro.API.csproj]
+    0 Warning(s)
+    4 Error(s)
+
+Time Elapsed 00:00:03.70

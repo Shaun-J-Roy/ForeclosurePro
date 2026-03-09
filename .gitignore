@@ -1,0 +1,19 @@
+# Build artifacts
+bin/
+obj/
+*.exe
+*.pdb
+*.dll
+
+# IDE specific
+.vs/
+.vscode/
+*.user
+*.suo
+
+# Frontend dependencies
+node_modules/
+
+# OS specific
+.DS_Store
+Thumbs.db
